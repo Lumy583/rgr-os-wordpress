@@ -1,0 +1,5 @@
+.env
+.wp_pass
+*.key
+*.crt
+*.log

@@ -1,0 +1,29 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.hostname = "ubuntu-rgr-rudyi"
+
+  # Disable default synced folder to avoid Cyrillic host path issues with vboxsf
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  # NIC2: VirtualBox Internal Network 'rgr-net' for VM-to-VM communication
+  config.vm.network "private_network",
+    ip: "192.168.56.10",
+    netmask: "255.255.255.0",
+    virtualbox__intnet: "rgr-net"
+
+  # Loopback-only host port forwards for live inspection/demo
+  config.vm.network "forwarded_port",
+    guest: 80, host: 18080, host_ip: "127.0.0.1", id: "rgr-http", auto_correct: true
+  config.vm.network "forwarded_port",
+    guest: 443, host: 18443, host_ip: "127.0.0.1", id: "rgr-https", auto_correct: true
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "ubuntu-rgr-rudyi"
+    # 1 vCPU avoids observed boot stall under Windows VirtualBox/Hyper-V NEM
+    vb.cpus = 1
+    vb.memory = 4096
+  end
+end

@@ -1,0 +1,4 @@
+.env
+.wp_pass
+nginx-conf/*.key
+nginx-conf/*.crt
